@@ -28,7 +28,7 @@ jobs:
           echo "Found project at: $PROJECT_DIR"
           sed -i '/^\[application\]/a run/main_scene="res://control.tscn"' "$PROJECT_DIR/project.godot"
           ./godot --headless --path "$PROJECT_DIR" --import --quit
-          ./godot --headless --path "$PROJECT_DIR" --export-release "Web" "$PWD/build/web/index.html"
+          ./godot --headless --path "$PROJECT_DIR" --export-release "hadeem" "$PWD/build/web/index.html"
 
       - name: Upload HTML Build
         uses: actions/upload-artifact@v4
