@@ -4,20 +4,27 @@ on: [push]
 jobs:
   export-web:
     runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.8-stable
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip & Export
+      - name: Download Godot 4.8 & Templates
         run: |
-          mkdir -p game_files
-          unzip -o game_jam_2026-12-26_19-43-25.zip -d game_files
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          mv Godot_v4.8-stable_linux.x86_64 godot
+          chmod +x godot
+
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+          mkdir -p ~/.local/share/godot/export_templates/4.8.stable
+          unzip -q Godot_v4.8-stable_export_templates.tpz "templates/*" -d /tmp/tpl
+          mv /tmp/tpl/templates/* ~/.local/share/godot/export_templates/4.8.stable/
+
+      - name: Unzip & Export Web
+        run: |
+          mkdir -p game_files build/web
+          unzip -q -o game_jam_2026-12-26_19-43-25.zip -d game_files
           cd game_files
-          mkdir -p ~/.local/share/godot/export_templates/
-          mv /root/.local/share/godot/export_templates/4.8.stable ~/.local/share/godot/export_templates/
-          mkdir -p ../build/web
-          godot --headless --export-release "Web 2" ../build/web/index.html
+          ../godot --headless --export-release "Web 2" ../build/web/index.html
 
       - name: Upload HTML Build
         uses: actions/upload-artifact@v4
