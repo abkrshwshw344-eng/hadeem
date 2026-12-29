@@ -25,7 +25,7 @@ jobs:
           unzip -q -o game_jam_2026-12-26_19-43-25.zip -d game_files
           PROJECT_DIR=$(dirname "$(find game_files -name 'project.godot' | head -n 1)")
           echo "Found project at: $PROJECT_DIR"
-          ./godot --headless --path "$PROJECT_DIR" --export-release "Web 2" "$PWD/build/web/index.html"
+          ./godot --headless --path "$PROJECT_DIR" --export-release "Web" "$PWD/build/web/index.html"
 
       - name: Upload HTML Build
         uses: actions/upload-artifact@v4
