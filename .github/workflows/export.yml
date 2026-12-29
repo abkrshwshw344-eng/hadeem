@@ -26,7 +26,7 @@ jobs:
           chmod -R u+rwX game_files
           PROJECT_DIR=$(dirname "$(find game_files -name 'project.godot' | head -n 1)")
           echo "Found project at: $PROJECT_DIR"
-          echo 'run/main_scene="res://control.tscn"' >> "$PROJECT_DIR/project.godot"
+          sed -i '/^\[application\]/a run/main_scene="res://control.tscn"' "$PROJECT_DIR/project.godot"
           ./godot --headless --path "$PROJECT_DIR" --import --quit
           ./godot --headless --path "$PROJECT_DIR" --export-release "Web" "$PWD/build/web/index.html"
 
